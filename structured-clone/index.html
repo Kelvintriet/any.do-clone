@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Structured – Daily Planner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-content">
+        <!-- Inbox Button -->
+        <button class="inbox-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
+            <path d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"></path>
+          </svg>
+          <span>Inbox</span>
+          <span class="inbox-badge">3</span>
+        </button>
+
+        <!-- Quick Add Input -->
+        <div class="quick-add">
+          <input type="text" class="quick-add-input" placeholder="Add a new task…">
+          <button class="add-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Sidebar Section Label -->
+        <div class="sidebar-section-label">Unstructured</div>
+
+        <!-- Empty State -->
+        <div class="empty-state">
+          <div class="empty-state-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path>
+            </svg>
+          </div>
+          <h3 class="empty-state-title">No Unstructured Tasks</h3>
+          <p class="empty-state-desc">Tasks without a scheduled time will appear here. Add tasks above to get started.</p>
+        </div>
+
+        <!-- Sidebar Categories -->
+        <div class="sidebar-categories">
+          <div class="sidebar-section-label">Categories</div>
+          <div class="category-item">
+            <span class="category-dot" style="background: #E8837C;"></span>
+            <span class="category-name">Personal</span>
+            <span class="category-count">4</span>
+          </div>
+          <div class="category-item">
+            <span class="category-dot" style="background: #8B9DC3;"></span>
+            <span class="category-name">Work</span>
+            <span class="category-count">3</span>
+          </div>
+          <div class="category-item">
+            <span class="category-dot" style="background: #7EC8A0;"></span>
+            <span class="category-name">Health</span>
+            <span class="category-count">2</span>
+          </div>
+          <div class="category-item">
+            <span class="category-dot" style="background: #D4A55A;"></span>
+            <span class="category-name">Learning</span>
+            <span class="category-count">1</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Timeline Panel -->
+    <main class="main-panel">
+      <!-- Header -->
+      <header class="main-header">
+        <div class="header-left">
+          <div class="month-title">
+            <h1>February <span class="year-accent">2026</span></h1>
+            <button class="dropdown-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+          </div>
+          <div class="nav-arrows">
+            <button class="nav-btn" id="prevDay">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button class="nav-btn today-btn" id="todayBtn">Today</button>
+            <button class="nav-btn" id="nextDay">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="view-switcher">
+            <button class="view-tab active" data-view="day">Day</button>
+            <button class="view-tab" data-view="multi-day">Multi-Day</button>
+            <button class="view-tab" data-view="week">Week</button>
+            <button class="view-tab" data-view="month">Month</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Week Bar -->
+      <div class="week-bar" id="weekBar">
+        <!-- Generated by JS -->
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline-container">
+        <div class="timeline" id="timeline">
+          <!-- Generated by JS -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

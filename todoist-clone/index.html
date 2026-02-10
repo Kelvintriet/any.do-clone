@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todoist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <!-- User Header -->
+        <button class="user-header">
+          <span class="user-avatar">K</span>
+          <span class="user-name">Kelvin</span>
+          <span class="material-symbols-outlined chevron-icon">expand_more</span>
+        </button>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <button class="add-task-action">
+            <span class="material-symbols-outlined add-icon">add_circle</span>
+            <span>Add task</span>
+          </button>
+          <button class="search-action">
+            <span class="material-symbols-outlined">search</span>
+            <span>Search</span>
+          </button>
+        </div>
+
+        <!-- Smart Views -->
+        <nav class="smart-views">
+          <a href="#" class="nav-item" data-view="inbox">
+            <span class="material-symbols-outlined nav-icon">inbox</span>
+            <span class="nav-label">Inbox</span>
+            <span class="nav-count">3</span>
+          </a>
+          <a href="#" class="nav-item" data-view="today">
+            <span class="material-symbols-outlined nav-icon">today</span>
+            <span class="nav-label">Today</span>
+            <span class="nav-count-badge">5</span>
+          </a>
+          <a href="#" class="nav-item" data-view="upcoming">
+            <span class="material-symbols-outlined nav-icon">calendar_month</span>
+            <span class="nav-label">Upcoming</span>
+          </a>
+          <a href="#" class="nav-item" data-view="filters">
+            <span class="material-symbols-outlined nav-icon">filter_list</span>
+            <span class="nav-label">Filters & Labels</span>
+          </a>
+          <a href="#" class="nav-item" data-view="completed">
+            <span class="material-symbols-outlined nav-icon">check_circle</span>
+            <span class="nav-label">Completed</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <!-- Favorites Section -->
+        <div class="sidebar-section">
+          <div class="section-header">
+            <span class="section-title">Favorites</span>
+          </div>
+          <div class="section-items">
+            <a href="#" class="project-item">
+              <span class="project-hash" style="color: #DC4C3E;">#</span>
+              <span class="project-label">Website Redesign</span>
+            </a>
+            <a href="#" class="project-item">
+              <span class="project-hash" style="color: #4073FF;">#</span>
+              <span class="project-label">Marketing</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <!-- Projects Section -->
+        <div class="sidebar-section">
+          <div class="section-header">
+            <span class="section-title">My Projects</span>
+            <span class="usage-indicator">USED: 5/5</span>
+          </div>
+          <div class="section-items" id="projectsList">
+            <!-- Parent: Website Redesign -->
+            <a href="#" class="project-item active" data-project="website-redesign">
+              <span class="material-symbols-outlined collapse-chevron">chevron_right</span>
+              <span class="project-hash" style="color: #DC4C3E;">#</span>
+              <span class="project-label">Website Redesign</span>
+              <span class="project-count">8</span>
+            </a>
+            <!-- Child: UX Research -->
+            <a href="#" class="project-item nested" data-project="ux-research">
+              <span class="project-hash" style="color: #FF9933;">#</span>
+              <span class="project-label">UX Research</span>
+              <span class="project-count">3</span>
+            </a>
+            <!-- Child: Development -->
+            <a href="#" class="project-item nested" data-project="development">
+              <span class="project-hash" style="color: #4073FF;">#</span>
+              <span class="project-label">Development</span>
+              <span class="project-count">5</span>
+            </a>
+
+            <!-- Parent: Marketing -->
+            <a href="#" class="project-item" data-project="marketing">
+              <span class="material-symbols-outlined collapse-chevron">chevron_right</span>
+              <span class="project-hash" style="color: #4073FF;">#</span>
+              <span class="project-label">Marketing</span>
+              <span class="project-count">4</span>
+            </a>
+
+            <!-- Parent: Personal -->
+            <a href="#" class="project-item" data-project="personal">
+              <span class="project-hash" style="color: #058527;">#</span>
+              <span class="project-label">Personal</span>
+              <span class="project-count">6</span>
+            </a>
+
+            <!-- Parent: Home Renovation -->
+            <a href="#" class="project-item" data-project="home-renovation">
+              <span class="project-hash" style="color: #884DFF;">#</span>
+              <span class="project-label">Home Renovation</span>
+              <span class="project-count">2</span>
+            </a>
+
+            <!-- Parent: Learning -->
+            <a href="#" class="project-item" data-project="learning">
+              <span class="project-hash" style="color: #B8256F;">#</span>
+              <span class="project-label">Learning</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <button class="footer-icon-btn" title="Notifications">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <button class="footer-icon-btn" title="Productivity">
+          <span class="material-symbols-outlined">bar_chart</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Main Header -->
+      <div class="main-header">
+        <div class="header-left">
+          <span class="breadcrumb">My Projects /</span>
+          <h1 class="view-title">Website Redesign</h1>
+        </div>
+        <div class="header-right">
+          <div class="view-toggle">
+            <button class="view-toggle-btn" data-view="list" title="List view">
+              <span class="material-symbols-outlined">view_list</span>
+            </button>
+            <button class="view-toggle-btn active" data-view="board" title="Board view">
+              <span class="material-symbols-outlined">view_kanban</span>
+            </button>
+          </div>
+          <button class="header-action-btn">
+            <span class="material-symbols-outlined">person_add</span>
+            <span>Share</span>
+          </button>
+          <span class="board-count">8 tasks</span>
+          <button class="header-icon-btn">
+            <span class="material-symbols-outlined">more_horiz</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kanban Board -->
+      <div class="kanban-board" id="kanbanBoard">
+
+        <!-- Column: To Do -->
+        <div class="kanban-column" data-status="todo">
+          <div class="column-header">
+            <span class="column-emoji">📋</span>
+            <span class="column-title">To Do</span>
+            <span class="column-count">3</span>
+            <div class="column-header-spacer"></div>
+            <button class="column-overflow-btn">
+              <span class="material-symbols-outlined">more_horiz</span>
+            </button>
+            <button class="column-add-btn">
+              <span class="material-symbols-outlined">add</span>
+            </button>
+          </div>
+          <div class="column-cards">
+            <!-- Card 1 -->
+            <div class="task-card" draggable="true">
+              <div class="card-top-row">
+                <button class="card-checkbox priority-4" aria-label="Complete task"></button>
+                <span class="card-title">Create wireframes for landing page</span>
+              </div>
+              <p class="card-description">Design initial wireframes based on competitor analysis and user research findings...</p>
+              <div class="card-meta">
+                <span class="due-date overdue">
+                  <span class="material-symbols-outlined">calendar_today</span>
+                  Feb 7
+                </span>
+              </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="task-card" draggable="true">
+              <div class="card-top-row">
+                <button class="card-checkbox priority-1" aria-label="Complete task"></button>
+                <span class="card-title">Set up analytics tracking</span>
+              </div>
+              <p class="card-description">Install Google Analytics 4 and configure event tracking for key user flows</p>
+              <div class="card-meta">
+                <span class="due-date today">
+                  <span class="material-symbols-outlined">calendar_today</span>
+                  Today
+                </span>
+              </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="task-card" draggable="true">
+              <div class="card-top-row">
+                <button class="card-checkbox priority-3" aria-label="Complete task"></button>
+                <span class="card-title">Write copy for About page</span>
+              </div>
+            </div>
+          </div>
+          <button class="column-add-task-btn">
+            <span class="material-symbols-outlined">add</span>
+            <span>Add task</span>
+          </button>
+        </div>
+
+        <!-- Column: In Progress -->
+        <div class="kanban-column" data-status="in-progress">
+          <div class="column-header">
+            <span class="column-emoji">🔨</span>
+            <span class="column-title">In Progress</span>
+            <span class="column-count">3</span>
+            <div class="column-header-spacer"></div>
+            <button class="column-overflow-btn">
+              <span class="material-symbols-outlined">more_horiz</span>
+            </button>
+            <button class="column-add-btn">
+              <span class="material-symbols-outlined">add</span>
+            </button>
+          </div>
+          <div class="column-cards">
+            <!-- Card 1 -->
+            <div class="task-card" draggable="true">
+              <div class="card-top-row">
+                <button class="card-checkbox priority-2" aria-label="Complete task"></button>
+                <span class="card-title">Build responsive navigation component</span>
+              </div>
+              <p class="card-description">Implement mobile-first navbar with hamburger menu and smooth transitions</p>
+              <div class="card-meta">
+                <span class="due-date upcoming">
+                  <span class="material-symbols-outlined">calendar_today</span>
+                  Feb 14
+                </span>
+              </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="task-card" draggable="true">
+              <div class="card-top-row">
+                <button class="card-checkbox priority-1" aria-label="Complete task"></button>
+                <span class="card-title">Design system color tokens</span>
+              </div>
+              <p class="card-description">Define primary, secondary, and semantic color tokens for light and dark themes</p>
+              <div class="card-meta">
+                <span class="due-date overdue">
+                  <span class="material-symbols-outlined">calendar_today</span>
+                  Feb 5
+                </span>
+              </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="task-card" draggable="true">
+              <div class="card-top-row">
+                <button class="card-checkbox priority-4" aria-label="Complete task"></button>
+                <span class="card-title">User interview synthesis</span>
+              </div>
+              <div class="card-meta">
+                <span class="due-date upcoming">
+                  <span class="material-symbols-outlined">calendar_today</span>
+                  Feb 18
+                </span>
+              </div>
+            </div>
+          </div>
+          <button class="column-add-task-btn">
+            <span class="material-symbols-outlined">add</span>
+            <span>Add task</span>
+          </button>
+        </div>
+
+        <!-- Column: Review -->
+        <div class="kanban-column" data-status="review">
+          <div class="column-header">
+            <span class="column-emoji">👀</span>
+            <span class="column-title">Review</span>
+            <span class="column-count">1</span>
+            <div class="column-header-spacer"></div>
+            <button class="column-overflow-btn">
+              <span class="material-symbols-outlined">more_horiz</span>
+            </button>
+            <button class="column-add-btn">
+              <span class="material-symbols-outlined">add</span>
+            </button>
+          </div>
+          <div class="column-cards">
+            <!-- Card 1 -->
+            <div class="task-card" draggable="true">
+              <div class="card-top-row">
+                <button class="card-checkbox priority-2" aria-label="Complete task"></button>
+                <span class="card-title">Homepage hero section mockup</span>
+              </div>
+              <p class="card-description">Final high-fidelity mockup ready for stakeholder approval</p>
+              <div class="card-meta">
+                <span class="due-date today">
+                  <span class="material-symbols-outlined">calendar_today</span>
+                  Today
+                </span>
+              </div>
+            </div>
+          </div>
+          <button class="column-add-task-btn">
+            <span class="material-symbols-outlined">add</span>
+            <span>Add task</span>
+          </button>
+        </div>
+
+        <!-- Column: Done -->
+        <div class="kanban-column" data-status="done">
+          <div class="column-header">
+            <span class="column-emoji">✅</span>
+            <span class="column-title">Done</span>
+            <span class="column-count">1</span>
+            <div class="column-header-spacer"></div>
+            <button class="column-overflow-btn">
+              <span class="material-symbols-outlined">more_horiz</span>
+            </button>
+            <button class="column-add-btn">
+              <span class="material-symbols-outlined">add</span>
+            </button>
+          </div>
+          <div class="column-cards">
+            <!-- Card 1 -->
+            <div class="task-card" draggable="true">
+              <div class="card-top-row">
+                <button class="card-checkbox priority-4 checked" aria-label="Uncomplete task"></button>
+                <span class="card-title completed-text">Competitor analysis document</span>
+              </div>
+              <p class="card-description">Analyzed 8 competitor websites for design patterns, UX, performance</p>
+            </div>
+          </div>
+          <button class="column-add-task-btn">
+            <span class="material-symbols-outlined">add</span>
+            <span>Add task</span>
+          </button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Task Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-body">
+        <input type="text" class="modal-task-input" id="taskInput" placeholder="Task name" autofocus>
+        <textarea class="modal-task-desc" id="taskDesc" placeholder="Description"></textarea>
+        <div class="modal-actions-row">
+          <button class="modal-action-chip">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <span>Due date</span>
+          </button>
+          <button class="modal-action-chip">
+            <span class="material-symbols-outlined">flag</span>
+            <span>Priority</span>
+          </button>
+          <button class="modal-action-chip">
+            <span class="material-symbols-outlined">label</span>
+            <span>Labels</span>
+          </button>
+        </div>
+        <div class="modal-project-select">
+          <span class="material-symbols-outlined">tag</span>
+          <select class="project-select" id="projectSelect">
+            <option value="website-redesign">Website Redesign</option>
+            <option value="marketing">Marketing</option>
+            <option value="personal">Personal</option>
+            <option value="home-renovation">Home Renovation</option>
+            <option value="learning">Learning</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-cancel" id="modalCancel">Cancel</button>
+        <button class="modal-add" id="modalAdd">Add task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

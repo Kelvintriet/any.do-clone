@@ -1,0 +1,342 @@
+{
+    "platform": "Any.do",
+    "version": "Web App",
+    "designSystem": {
+        "philosophy": "Warm, approachable productivity — a friendly and inviting task manager that balances completeness with visual softness. Focuses on reducing overwhelm through progressive disclosure and gentle visual hierarchy.",
+        "overallStyle": "Modern flat design with warm undertones, rounded elements, soft shadows, and a three-panel master-detail layout. Emphasizes warmth over clinical minimalism — soft off-white backgrounds, subtle warm-gray borders, and friendly micro-copy. Uses pill-shaped chips and gentle section separators.",
+        "density": "Medium density — compact sidebar navigation, grouped task list by time horizon, spacious detail panel with labeled sections"
+    },
+    "layout": {
+        "structure": "Three-panel layout (navigation sidebar, grouped task list, task detail panel)",
+        "panels": {
+            "sidebar": {
+                "position": "left",
+                "width": "220-240px approximate",
+                "background": "White, separated from content by subtle right border or shadow",
+                "header": {
+                    "elements": [
+                        "userAvatar circle",
+                        "userName",
+                        "subscriptionTier label"
+                    ],
+                    "style": "Avatar circle (32-36px) with name in bold and plan tier in muted smaller text below"
+                },
+                "sections": [
+                    {
+                        "type": "upsellBanner",
+                        "label": "Go Premium",
+                        "style": "Star/diamond icon prefix, yellow pill badge 'Try It Free' right-aligned, muted row"
+                    },
+                    {
+                        "type": "smartViews",
+                        "items": [
+                            "My day",
+                            "Next 7 days",
+                            "All my tasks",
+                            "My Calendar"
+                        ],
+                        "style": "Icon prefix (outlined), label, optional count badge right-aligned",
+                        "activeState": "Blue/primary accent background tint, bold text, filled icon variant",
+                        "countBadge": "Small colored rounded pill with white number inside"
+                    },
+                    {
+                        "type": "listsSection",
+                        "header": "My lists",
+                        "headerStyle": "Bold label with lock/share icon and plus-add icon right-aligned",
+                        "items": "User-created list names as text rows",
+                        "countIndicator": "Inline muted number right of list name",
+                        "style": "Simple text rows with optional task count, no color indicators"
+                    },
+                    {
+                        "type": "tagsSection",
+                        "header": "Tags",
+                        "headerStyle": "Bold label with plus-add icon right-aligned",
+                        "items": "Hashtag-prefixed label, accent color (yellow/gold for priority tags)",
+                        "style": "Hashtag prefix with colored text, compact row"
+                    }
+                ],
+                "footer": {
+                    "elements": [
+                        "addSharedSpace button"
+                    ],
+                    "style": "Bottom-aligned, icon with colored text link, avatar/team indicator"
+                }
+            },
+            "taskList": {
+                "position": "center",
+                "width": "320-380px approximate",
+                "background": "Warm off-white / light gray (#F7F7F5 approximate)",
+                "header": {
+                    "elements": [
+                        "listIcon",
+                        "listTitle",
+                        "viewButton",
+                        "filterButton",
+                        "overflowMenu"
+                    ],
+                    "titleStyle": "18-20px bold/semibold, inside a bordered pill container",
+                    "headerBar": "Horizontal bar with title pill left, action icons (View, Filter, more) right-aligned",
+                    "buttonStyle": "Text + icon buttons with subtle border, pill-shaped"
+                },
+                "timeSections": {
+                    "style": "Tasks grouped by time horizon with bold section headers",
+                    "groups": [
+                        "Today",
+                        "Tomorrow",
+                        "Upcoming",
+                        "Someday"
+                    ],
+                    "headerStyle": "Bold label, 14-16px, left-aligned, acts as visual separator",
+                    "collapsible": true
+                },
+                "taskItem": {
+                    "style": "Full-width row with circular checkbox and task text, sub-label below",
+                    "checkbox": "Outlined circle, no fill when unchecked, thin border",
+                    "layout": "Vertical — [task title] [sub-label in muted text]",
+                    "subLabel": "List/category name in muted smaller text below title",
+                    "priorityIndicator": "Small colored arrow or icon after title text",
+                    "spacing": "10-14px vertical gap between items",
+                    "selectedState": "Light highlight background, connects to detail panel on right"
+                },
+                "addTaskButton": {
+                    "style": "Bottom-aligned, full-width row with plus icon and 'Add Task' label",
+                    "color": "Muted gray text, primary accent on hover",
+                    "position": "Fixed to bottom of task list panel"
+                }
+            },
+            "detailPanel": {
+                "position": "right",
+                "width": "Remaining space (380-480px)",
+                "background": "White",
+                "header": {
+                    "elements": [
+                        "breadcrumb path",
+                        "markCompleteButton",
+                        "actionIcons"
+                    ],
+                    "breadcrumb": "Small muted text with chevron separator (e.g., 'My lists > Personal')",
+                    "markComplete": "Text button right-aligned, muted color",
+                    "actionIcons": "Emoji picker icon, delete/trash icon inline with mark complete"
+                },
+                "sections": [
+                    {
+                        "type": "title",
+                        "style": "Large bold text, 22-26px, black, editable in-place with optional inline icons/indicators"
+                    },
+                    {
+                        "type": "actionChips",
+                        "style": "Horizontal row of bordered pill chips below title",
+                        "variants": [
+                            {
+                                "label": "Remind me",
+                                "icon": "Bell/notification icon prefix, red/coral accent color"
+                            },
+                            {
+                                "label": "List name (e.g., Personal)",
+                                "icon": "Document/note icon prefix, yellow/amber accent"
+                            },
+                            {
+                                "label": "Tags",
+                                "icon": "Hashtag icon prefix, purple/violet accent"
+                            }
+                        ],
+                        "chipStyle": "Bordered pill, icon + label, compact padding, light hover state"
+                    },
+                    {
+                        "type": "notes",
+                        "header": "NOTES",
+                        "headerStyle": "All-caps, bold, 11-12px, muted/dark gray, tracking wide",
+                        "content": "Multi-line text area with placeholder text",
+                        "placeholder": "Insert your notes here"
+                    },
+                    {
+                        "type": "subtasks",
+                        "header": "SUBTASKS",
+                        "headerStyle": "All-caps bold, 11-12px, with count ratio (e.g., '0/0')",
+                        "addAction": "Circular checkbox with 'Add a new subtask' placeholder text",
+                        "overflowMenu": "Three-dot vertical menu for subtask section options"
+                    },
+                    {
+                        "type": "attachments",
+                        "header": "ATTACHMENTS",
+                        "headerStyle": "All-caps bold, 11-12px, muted/dark gray",
+                        "dropZone": "Dashed bordered rectangle, centered text 'Click to add / drop files here'",
+                        "dropZoneStyle": "Rounded corners, dashed border, light gray"
+                    }
+                ]
+            }
+        }
+    },
+    "colorPalette": {
+        "background": {
+            "page": "#FFFFFF",
+            "sidebar": "#FFFFFF",
+            "taskList": "#F7F7F5 (warm off-white / very light warm gray)",
+            "detailPanel": "#FFFFFF",
+            "selectedTask": "#FFFFFF or subtle highlight"
+        },
+        "accent": {
+            "primary": "#4A90D9 (soft blue — sidebar active, links)",
+            "primaryLight": "#D6E4F7",
+            "yellow": "#F5C842 (premium badges, list icon accents)",
+            "red": "#E85D5D (reminders, alert chips)",
+            "purple": "#7B61FF (tags chip accent)",
+            "green": "#4CAF50 (completion states)"
+        },
+        "text": {
+            "primary": "#1A1A1A",
+            "secondary": "#5A5A5A",
+            "muted": "#999999",
+            "placeholder": "#BBBBBB",
+            "link": "#4A90D9",
+            "sectionHeader": "#555555 (uppercase section labels)"
+        },
+        "borders": {
+            "panelDivider": "#E8E5E0 (warm gray)",
+            "chipBorder": "#D8D8D8",
+            "inputBorder": "#E0E0E0",
+            "dashedDropZone": "#CCCCCC",
+            "sectionDivider": "#F0EDEA"
+        },
+        "chips": {
+            "border": "#D8D8D8",
+            "background": "#FFFFFF",
+            "hoverBackground": "#F5F5F3"
+        },
+        "sidebar": {
+            "activeItemBg": "#E8F0FE (light blue tint)",
+            "activeItemText": "#4A90D9",
+            "hoverBg": "#F5F5F3",
+            "countBadge": "#4A90D9 background, white text"
+        },
+        "tags": {
+            "priorityTag": "#C8A415 (golden/amber text with hashtag)"
+        }
+    },
+    "typography": {
+        "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica Neue, sans-serif",
+        "weights": {
+            "regular": 400,
+            "medium": 500,
+            "semibold": 600,
+            "bold": 700
+        },
+        "sizes": {
+            "detailTitle": "22-26px bold",
+            "listHeaderBar": "18-20px semibold (inside header pill)",
+            "timeSectionHeader": "14-16px bold",
+            "taskTitle": "14-15px regular",
+            "taskSubLabel": "12-13px regular muted",
+            "sidebarItem": "14px regular",
+            "sidebarSectionHeader": "14px bold",
+            "sectionLabel": "11-12px bold uppercase tracking-wide",
+            "chipLabel": "13-14px medium",
+            "breadcrumb": "12-13px regular muted",
+            "placeholder": "14px regular muted italic",
+            "countBadge": "11-12px semibold"
+        },
+        "lineHeight": "1.4-1.5",
+        "letterSpacing": {
+            "sectionHeaders": "0.5-1px (uppercase labels)"
+        }
+    },
+    "spacing": {
+        "unit": "4px base grid",
+        "sidebarPadding": "12-16px horizontal",
+        "sidebarItemVertical": "6-8px",
+        "sidebarGroupGap": "16-24px between sections",
+        "taskListPadding": "16-20px horizontal",
+        "taskItemVertical": "10-14px",
+        "timeSectionGap": "20-24px between time groups",
+        "detailPadding": "20-28px horizontal",
+        "detailSectionGap": "20-24px between sections",
+        "chipGap": "8-10px between chips",
+        "headerPillPadding": "8-12px vertical, 16-20px horizontal"
+    },
+    "borderRadius": {
+        "checkbox": "50% (circle)",
+        "headerPill": "20-24px (full pill)",
+        "actionChips": "16-20px (full pill)",
+        "countBadge": "10-12px (rounded pill)",
+        "cards": "8-12px",
+        "dropZone": "8-10px",
+        "buttons": "6-8px",
+        "avatarCircle": "50%",
+        "upsellBadge": "10-12px (pill)"
+    },
+    "elevation": {
+        "sidebar": "none or very subtle right border",
+        "taskListPanel": "none — background color differentiation",
+        "detailPanel": "none — border separated",
+        "headerPill": "0 1px 3px rgba(0,0,0,0.06)",
+        "dropdowns": "0 2px 8px rgba(0,0,0,0.12)",
+        "modals": "0 4px 16px rgba(0,0,0,0.15)"
+    },
+    "iconography": {
+        "style": "Rounded outline icons, consistent 1.5-2px stroke weight, friendly aesthetic",
+        "size": "18-22px for sidebar and actions, 14-16px inside chips",
+        "sidebarIcons": "Outlined style, matching text color, filled variant for active state",
+        "chipIcons": "Small colored icons matching chip accent color",
+        "actionIcons": "Muted gray, accent on hover",
+        "checkboxIcon": "Thin outlined circle, no fill, appears clean and minimal",
+        "overflowMenu": "Vertical three-dot or horizontal three-dot menu icon"
+    },
+    "interactions": {
+        "hoverStates": "Subtle warm-gray background tint on sidebar items and task rows",
+        "activeNavItem": "Blue/primary tinted background with matching text color and filled icon",
+        "selectedTask": "Highlighted row, detail panel slides open or reveals on right",
+        "chipHover": "Light background fill on hover, subtle border darken",
+        "transitions": "Smooth 150-200ms ease for background changes, 250ms for panel reveals",
+        "checkboxAnimation": "Circle fills with checkmark, optional strikethrough on title",
+        "addTaskHover": "Text and icon become accent colored"
+    },
+    "componentPatterns": {
+        "taskRow": {
+            "layout": "horizontal flex — [circle checkbox 20px] [content area]",
+            "contentArea": "Vertical stack — [task title] [sub-label muted]",
+            "selectedVariant": "Highlighted background, right panel shows full detail"
+        },
+        "timeSectionGroup": {
+            "layout": "Vertical stack — [bold section header] [task rows list]",
+            "headerStyle": "Left-aligned bold text, no border, spacing above acts as separator"
+        },
+        "detailPanelSection": {
+            "layout": "Vertical — [uppercase section header] [section content]",
+            "sectionHeader": "ALL_CAPS, wide letter-spacing, small bold text, acts as label"
+        },
+        "actionChipRow": {
+            "layout": "Horizontal flex-wrap — [chip] [chip] [chip]",
+            "chip": "horizontal flex — [colored icon 14-16px] [label text]",
+            "style": "Bordered pill, tight padding, icon color matches semantic meaning"
+        },
+        "sidebarNavItem": {
+            "layout": "horizontal flex — [icon 20px] [label] [count badge right-aligned]",
+            "activeState": "Filled tint background, accent text and icon color"
+        },
+        "headerBar": {
+            "layout": "horizontal flex — [bordered pill with icon + title] [flex-spacer] [icon buttons]",
+            "style": "Clean separation between title area and action controls"
+        },
+        "attachmentDropZone": {
+            "layout": "Centered block — [dashed border rectangle] [centered text]",
+            "style": "Rounded, dashed border, muted text, drag-and-drop interaction"
+        },
+        "subtaskItem": {
+            "layout": "horizontal flex — [circle checkbox] [placeholder or subtask text]",
+            "style": "Same as regular task row but nested within detail panel section"
+        }
+    },
+    "uniquePatterns": {
+        "timeGroupedList": "Tasks organized by temporal categories (Today, Tomorrow, Upcoming, Someday) rather than flat list or Kanban columns",
+        "headerPillTitle": "List title displayed inside a rounded bordered pill container in the task list header, creating a tab-like selection feel",
+        "uppercaseSectionLabels": "Detail panel uses ALL-CAPS small bold labels (NOTES, SUBTASKS, ATTACHMENTS) as section dividers, creating strong visual anchoring",
+        "chipSemanticColors": "Each action chip uses a different accent color matching its purpose (red for reminders, yellow for lists, purple for tags)",
+        "warmPalette": "Off-white task list background and warm gray borders give a softer, friendlier feel compared to pure white/cold gray alternatives",
+        "inlineDropZone": "Attachment area uses dashed border inline drop zone rather than a button, encouraging drag-and-drop behavior"
+    },
+    "responsiveness": {
+        "approach": "Panels collapse progressively — detail panel hides first, then task list, sidebar becomes mobile drawer",
+        "sidebar": "Collapsible hamburger menu on smaller screens",
+        "detailPanel": "Slides in as overlay on mobile, replaces task list view"
+    }
+}

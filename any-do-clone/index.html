@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Any.do — Task Manager</title>
+    <meta name="description"
+        content="Any.do — Warm, approachable task manager with time-grouped lists and rich detail panel">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app" id="app">
+
+        <!-- ========== SIDEBAR ========== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">K</div>
+                    <div class="user-meta">
+                        <span class="user-name">Kelvin</span>
+                        <span class="user-plan">Free Plan</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="upsell-row" id="upsellBtn">
+                <span class="upsell-icon material-symbols-outlined">diamond</span>
+                <span class="upsell-label">Go Premium</span>
+                <span class="upsell-badge">Try It Free</span>
+            </button>
+
+            <nav class="smart-views" id="smartViews">
+                <a href="#" class="nav-item active" data-view="my-day">
+                    <span class="material-symbols-outlined nav-icon">light_mode</span>
+                    <span class="nav-label">My day</span>
+                    <span class="count-badge" data-count-view="my-day">0</span>
+                </a>
+                <a href="#" class="nav-item" data-view="next-7">
+                    <span class="material-symbols-outlined nav-icon">date_range</span>
+                    <span class="nav-label">Next 7 days</span>
+                    <span class="count-badge" data-count-view="next-7">0</span>
+                </a>
+                <a href="#" class="nav-item" data-view="all-tasks">
+                    <span class="material-symbols-outlined nav-icon">checklist</span>
+                    <span class="nav-label">All my tasks</span>
+                </a>
+                <a href="#" class="nav-item" data-view="calendar">
+                    <span class="material-symbols-outlined nav-icon">calendar_month</span>
+                    <span class="nav-label">My Calendar</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-section">
+                <div class="section-header-row">
+                    <span class="section-title">My lists</span>
+                    <div class="section-actions">
+                        <button class="icon-btn-sm" aria-label="Share"><span
+                                class="material-symbols-outlined">lock</span></button>
+                        <button class="icon-btn-sm" id="addListBtn" aria-label="Add List"><span
+                                class="material-symbols-outlined">add</span></button>
+                    </div>
+                </div>
+                <div class="lists-container" id="listsContainer">
+                    <!-- Rendered dynamically -->
+                </div>
+                <!-- Inline add list input -->
+                <div class="inline-add hidden" id="inlineAddList">
+                    <input type="text" class="inline-add-input" id="addListInput" placeholder="List name…">
+                    <div class="inline-add-actions">
+                        <button class="inline-save" id="saveListBtn">
+                            <span class="material-symbols-outlined">check</span>
+                        </button>
+                        <button class="inline-cancel" id="cancelListBtn">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-header-row">
+                    <span class="section-title">Tags</span>
+                    <div class="section-actions">
+                        <button class="icon-btn-sm" id="addTagBtn" aria-label="Add Tag"><span
+                                class="material-symbols-outlined">add</span></button>
+                    </div>
+                </div>
+                <div class="tags-container" id="tagsContainer">
+                    <!-- Rendered dynamically -->
+                </div>
+                <div class="inline-add hidden" id="inlineAddTag">
+                    <input type="text" class="inline-add-input" id="addTagInput" placeholder="Tag name…">
+                    <div class="inline-add-actions">
+                        <button class="inline-save" id="saveTagBtn">
+                            <span class="material-symbols-outlined">check</span>
+                        </button>
+                        <button class="inline-cancel" id="cancelTagBtn">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="shared-space-btn" id="sharedSpaceBtn">
+                    <span class="material-symbols-outlined">group_add</span>
+                    <span>Add shared space</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ========== TASK LIST PANEL ========== -->
+        <section class="task-list-panel" id="taskListPanel">
+            <div class="tl-header">
+                <div class="tl-header-pill">
+                    <span class="material-symbols-outlined tl-header-icon" id="headerIcon">light_mode</span>
+                    <h1 class="tl-header-title" id="headerTitle">My day</h1>
+                </div>
+                <div class="tl-header-actions">
+                    <button class="tl-action-btn" id="sortBtn">
+                        <span class="material-symbols-outlined">swap_vert</span>
+                        <span>Sort</span>
+                    </button>
+                    <button class="tl-action-btn" id="filterBtn">
+                        <span class="material-symbols-outlined">filter_list</span>
+                        <span>Filter</span>
+                    </button>
+                    <button class="tl-action-btn icon-only" id="moreActionsBtn" aria-label="More">
+                        <span class="material-symbols-outlined">more_horiz</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="tl-body" id="taskListBody">
+                <!-- Time sections rendered dynamically -->
+            </div>
+
+            <!-- Inline Add Task -->
+            <div class="add-task-area" id="addTaskArea">
+                <div class="add-task-inline hidden" id="addTaskInline">
+                    <button class="task-checkbox add-task-checkbox" disabled></button>
+                    <div class="add-task-fields">
+                        <input type="text" class="add-task-title-input" id="addTaskTitleInput"
+                            placeholder="Task title…">
+                        <div class="add-task-meta-row">
+                            <select class="add-task-section-select" id="addTaskSection">
+                                <option value="today">Today</option>
+                                <option value="tomorrow">Tomorrow</option>
+                                <option value="upcoming">Upcoming</option>
+                                <option value="someday">Someday</option>
+                            </select>
+                            <select class="add-task-list-select" id="addTaskList">
+                                <!-- Populated dynamically -->
+                            </select>
+                            <button class="add-task-priority-toggle" id="addTaskPriority" title="Toggle priority">
+                                <span class="material-symbols-outlined">arrow_upward</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="add-task-submit-actions">
+                        <button class="inline-save" id="saveTaskBtn">
+                            <span class="material-symbols-outlined">check</span>
+                        </button>
+                        <button class="inline-cancel" id="cancelTaskBtn">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+                </div>
+                <button class="add-task-btn" id="addTaskBtn">
+                    <span class="material-symbols-outlined">add</span>
+                    <span>Add Task</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========== DETAIL PANEL ========== -->
+        <section class="detail-panel" id="detailPanel">
+            <!-- Empty state -->
+            <div class="dp-empty" id="detailEmpty">
+                <span class="material-symbols-outlined dp-empty-icon">select_check_box</span>
+                <p class="dp-empty-text">Select a task to view details</p>
+            </div>
+
+            <!-- Detail content (hidden until a task is selected) -->
+            <div class="dp-content hidden" id="detailContent">
+                <div class="dp-header">
+                    <div class="dp-breadcrumb" id="detailBreadcrumb">
+                        <span>My lists</span>
+                        <span class="material-symbols-outlined breadcrumb-sep">chevron_right</span>
+                        <span id="breadcrumbList">Personal</span>
+                    </div>
+                    <div class="dp-header-actions">
+                        <button class="dp-action-text" id="markCompleteBtn">Mark complete</button>
+                        <button class="dp-icon-btn" id="deleteTaskBtn" aria-label="Delete">
+                            <span class="material-symbols-outlined">delete_outline</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dp-body" id="detailBody">
+                    <div class="dp-title-area">
+                        <h2 class="dp-title" contenteditable="true" id="detailTitle"></h2>
+                    </div>
+
+                    <div class="dp-chips-row">
+                        <button class="action-chip remind-chip" id="remindChip">
+                            <span class="material-symbols-outlined chip-icon">notifications</span>
+                            <span class="chip-label">Remind me</span>
+                        </button>
+                        <button class="action-chip list-chip" id="listChipBtn">
+                            <span class="material-symbols-outlined chip-icon">description</span>
+                            <span class="chip-label" id="detailListChipLabel">Personal</span>
+                        </button>
+                        <button class="action-chip tags-chip" id="tagsChipBtn">
+                            <span class="material-symbols-outlined chip-icon">tag</span>
+                            <span class="chip-label" id="detailTagsChipLabel">Tags</span>
+                        </button>
+                    </div>
+
+                    <!-- Due date chip (shown when set) -->
+                    <div class="dp-due-row hidden" id="dueRow">
+                        <span class="material-symbols-outlined"
+                            style="font-size:16px;color:var(--accent-primary);">event</span>
+                        <span class="dp-due-label" id="dueLabel"></span>
+                        <button class="dp-icon-btn tiny" id="clearDueBtn" aria-label="Clear due date">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+
+                    <div class="dp-section">
+                        <h3 class="dp-section-header">NOTES</h3>
+                        <textarea class="dp-notes" id="detailNotes" placeholder="Insert your notes here"></textarea>
+                    </div>
+
+                    <div class="dp-section">
+                        <div class="dp-section-header-row">
+                            <h3 class="dp-section-header">SUBTASKS <span class="subtask-count"
+                                    id="subtaskCount">0/0</span></h3>
+                        </div>
+                        <div class="subtasks-list" id="subtasksList"></div>
+                        <div class="add-subtask-row">
+                            <button class="subtask-checkbox" disabled></button>
+                            <input type="text" class="subtask-input" id="subtaskInput" placeholder="Add a new subtask">
+                        </div>
+                    </div>
+
+                    <div class="dp-section">
+                        <h3 class="dp-section-header">ATTACHMENTS</h3>
+                        <div class="attachment-drop-zone" id="attachmentZone">
+                            <span class="material-symbols-outlined dz-icon">cloud_upload</span>
+                            <span class="dz-text">Click to add / drop files here</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Tag color picker popup -->
+    <div class="color-picker-popup hidden" id="colorPickerPopup">
+        <button class="color-swatch" data-color="#C8A415" style="background:#C8A415;"></button>
+        <button class="color-swatch" data-color="#7B61FF" style="background:#7B61FF;"></button>
+        <button class="color-swatch" data-color="#E85D5D" style="background:#E85D5D;"></button>
+        <button class="color-swatch" data-color="#4A90D9" style="background:#4A90D9;"></button>
+        <button class="color-swatch" data-color="#4CAF50" style="background:#4CAF50;"></button>
+        <button class="color-swatch" data-color="#FF9800" style="background:#FF9800;"></button>
+    </div>
+
+    <!-- Context menu -->
+    <div class="context-menu hidden" id="contextMenu">
+        <button class="ctx-item" data-action="edit"><span class="material-symbols-outlined">edit</span> Rename</button>
+        <button class="ctx-item danger" data-action="delete"><span
+                class="material-symbols-outlined">delete_outline</span> Delete</button>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span class="toast-msg" id="toastMsg"></span>
+        <button class="toast-undo hidden" id="toastUndo">Undo</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Tasks</title>
+  <meta name="description" content="Google Tasks - Manage your tasks and to-do lists">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&family=Roboto:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <button class="header-btn menu-btn" id="menuBtn" aria-label="Menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" width="32" height="32">
+            <circle cx="12" cy="12" r="10" fill="#1A73E8" />
+            <path d="M10.5 14.5l-2.5-2.5 1-1 1.5 1.5 4-4 1 1z" fill="#fff" />
+          </svg>
+          <span class="logo-text">Tasks</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="header-btn" aria-label="Help">
+          <span class="material-symbols-outlined">help_outline</span>
+        </button>
+        <button class="header-btn google-apps-btn" aria-label="Google Apps">
+          <svg viewBox="0 0 24 24" width="24" height="24">
+            <path fill="#5F6368"
+              d="M6,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM6,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM6,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM16,6c0,1.1 0.9,2 2,2s2,-0.9 2,-2 -0.9,-2 -2,-2 -2,0.9 -2,2zM12,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2z" />
+          </svg>
+        </button>
+        <button class="avatar-btn" aria-label="Account">
+          <img src="https://lh3.googleusercontent.com/a/default-user=s32-c" alt="User avatar" class="avatar">
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-inner">
+          <!-- Create Button -->
+          <button class="create-btn" id="createBtn">
+            <span class="material-symbols-outlined">add</span>
+            <span>Create</span>
+          </button>
+
+          <!-- Navigation -->
+          <nav class="nav-list">
+            <a href="#" class="nav-item active" data-view="all">
+              <span class="material-symbols-outlined filled">check_circle</span>
+              <span>All tasks</span>
+            </a>
+            <a href="#" class="nav-item" data-view="starred">
+              <span class="material-symbols-outlined">star_outline</span>
+              <span>Starred</span>
+            </a>
+          </nav>
+
+          <div class="divider"></div>
+
+          <!-- Lists Section -->
+          <div class="lists-section">
+            <button class="section-header" id="listsToggle">
+              <span class="section-label">Lists</span>
+              <span class="material-symbols-outlined chevron">keyboard_arrow_up</span>
+            </button>
+
+            <div class="lists-container" id="listsContainer">
+              <a href="#" class="list-item" data-list="kelvin">
+                <span class="list-checkbox">
+                  <span class="material-symbols-outlined list-check-icon">check</span>
+                </span>
+                <span class="list-label">Kelvin</span>
+              </a>
+              <a href="#" class="list-item active" data-list="my-tasks">
+                <span class="list-checkbox">
+                  <span class="material-symbols-outlined list-check-icon">check</span>
+                </span>
+                <span class="list-label">My Tasks</span>
+                <span class="list-count">5</span>
+              </a>
+            </div>
+
+            <button class="create-list-btn" id="createListBtn">
+              <span class="material-symbols-outlined">add</span>
+              <span>Create new list</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="cards-container" id="cardsContainer">
+
+          <!-- Kelvin List Card (Empty State) -->
+          <div class="task-card" data-list-id="kelvin" draggable="true">
+            <div class="card-header">
+              <h2 class="card-title">Kelvin</h2>
+              <button class="overflow-btn" aria-label="More options">
+                <span class="material-symbols-outlined">more_vert</span>
+              </button>
+            </div>
+
+            <button class="add-task-btn">
+              <svg class="add-task-icon" viewBox="0 0 24 24" width="20" height="20">
+                <path fill="#1A73E8" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                <path fill="none" stroke="#34A853" stroke-width="2" stroke-linecap="round"
+                  d="M19.5 12a7.5 7.5 0 10-7.5 7.5" />
+              </svg>
+              <span>Add a task</span>
+            </button>
+
+            <div class="task-list" data-list="kelvin"></div>
+
+            <div class="empty-state">
+              <svg class="empty-illustration" viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="65" cy="60" r="12" fill="none" stroke="#FBBC04" stroke-width="2" />
+                <path d="M60 60l4 4 8-8" fill="none" stroke="#EA4335" stroke-width="2.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <line x1="90" y1="58" x2="155" y2="58" stroke="#34A853" stroke-width="4" stroke-linecap="round" />
+                <line x1="90" y1="68" x2="135" y2="68" stroke="#A8DAB5" stroke-width="4" stroke-linecap="round" />
+                <circle cx="55" cy="95" r="14" fill="#FBBC04" />
+                <path d="M80 80 L135 80 L135 125 L80 125 Z" fill="#E8F0FE" stroke="#D3E3FD" stroke-width="1" />
+                <rect x="90" y="90" width="30" height="3" rx="1.5" fill="#BDC1C6" />
+                <rect x="90" y="98" width="22" height="3" rx="1.5" fill="#BDC1C6" />
+                <rect x="90" y="106" width="35" height="3" rx="1.5" fill="#BDC1C6" />
+                <rect x="90" y="114" width="18" height="3" rx="1.5" fill="#BDC1C6" />
+              </svg>
+              <h3 class="empty-heading">No tasks yet</h3>
+              <p class="empty-description">Add your to-dos and keep track of them across Google Workspace</p>
+            </div>
+          </div>
+
+          <!-- My Tasks List Card -->
+          <div class="task-card" data-list-id="my-tasks" draggable="true">
+            <div class="card-header">
+              <h2 class="card-title">My Tasks</h2>
+              <button class="overflow-btn" aria-label="More options">
+                <span class="material-symbols-outlined">more_vert</span>
+              </button>
+            </div>
+
+            <button class="add-task-btn">
+              <svg class="add-task-icon" viewBox="0 0 24 24" width="20" height="20">
+                <path fill="#1A73E8" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                <path fill="none" stroke="#34A853" stroke-width="2" stroke-linecap="round"
+                  d="M19.5 12a7.5 7.5 0 10-7.5 7.5" />
+              </svg>
+              <span>Add a task</span>
+            </button>
+
+            <div class="task-list" data-list="my-tasks">
+              <div class="task-item" draggable="true" data-task-id="task-1">
+                <button class="task-checkbox" aria-label="Complete task">
+                  <span class="material-symbols-outlined check-icon">check</span>
+                </button>
+                <div class="task-content">
+                  <span class="task-text">Read a "Speak" book 4 times a week or</span>
+                  <div class="task-meta">
+                    <span class="date-chip">
+                      <span class="material-symbols-outlined">calendar_today</span>
+                      Today
+                      <span class="material-symbols-outlined recurrence-chip-icon">autorenew</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="task-item" draggable="true" data-task-id="task-2">
+                <button class="task-checkbox" aria-label="Complete task">
+                  <span class="material-symbols-outlined check-icon">check</span>
+                </button>
+                <div class="task-content">
+                  <span class="task-text">Learning how to improve writing technique</span>
+                </div>
+              </div>
+
+              <div class="task-item" draggable="true" data-task-id="task-3">
+                <button class="task-checkbox" aria-label="Complete task">
+                  <span class="material-symbols-outlined check-icon">check</span>
+                </button>
+                <div class="task-content">
+                  <span class="task-text">Learning how to write a simple sentence with coherent</span>
+                </div>
+              </div>
+
+              <div class="task-item" draggable="true" data-task-id="task-4">
+                <button class="task-checkbox" aria-label="Complete task">
+                  <span class="material-symbols-outlined check-icon">check</span>
+                </button>
+                <div class="task-content">
+                  <span class="task-text">Learning about writing structure English</span>
+                </div>
+              </div>
+
+              <div class="task-item" draggable="true" data-task-id="task-5">
+                <button class="task-checkbox" aria-label="Complete task">
+                  <span class="material-symbols-outlined check-icon">check</span>
+                </button>
+                <div class="task-content">
+                  <span class="task-text">Learning about quotation English</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Completed Section -->
+            <div class="completed-section">
+              <button class="completed-toggle" data-target="mytasks-completed">
+                <span class="material-symbols-outlined toggle-chevron">arrow_drop_down</span>
+                <span>Completed (1)</span>
+              </button>
+              <div class="completed-list" id="mytasks-completed">
+                <div class="task-item completed" data-task-id="task-completed-1">
+                  <button class="task-checkbox checked" aria-label="Uncomplete task">
+                    <span class="material-symbols-outlined check-icon">check</span>
+                  </button>
+                  <div class="task-content">
+                    <span class="task-text">Give money to computer science in order to attend competition</span>
+                    <div class="task-meta completed-meta">
+                      <span class="completed-date">Completed: October 29, 2025</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add Card Button -->
+          <button class="add-card-btn" id="addCardBtn">
+            <span class="material-symbols-outlined">add</span>
+            <span>Add list</span>
+          </button>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- New Task Modal -->
+  <div class="modal-overlay" id="taskModalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">New task</h3>
+        <button class="modal-close" id="taskModalClose">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="text" class="task-input" id="taskInput" placeholder="Title" autofocus>
+        <textarea class="task-details" id="taskDetails" placeholder="Details"></textarea>
+        <div class="modal-actions-row">
+          <button class="modal-action-btn">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <span>Date</span>
+          </button>
+          <button class="modal-action-btn">
+            <span class="material-symbols-outlined">star_outline</span>
+            <span>Star</span>
+          </button>
+        </div>
+        <div class="modal-list-select">
+          <label class="select-label">List</label>
+          <select class="list-select" id="listSelect">
+            <option value="kelvin">Kelvin</option>
+            <option value="my-tasks">My Tasks</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-cancel" id="taskModalCancel">Cancel</button>
+        <button class="modal-save" id="taskModalSave">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New List Modal -->
+  <div class="modal-overlay" id="listModalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Create new list</h3>
+        <button class="modal-close" id="listModalClose">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="text" class="list-name-input" id="listNameInput" placeholder="List name" autofocus>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-cancel" id="listModalCancel">Cancel</button>
+        <button class="modal-save" id="listModalSave">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <span class="toast-message"></span>
+    <button class="toast-action" id="toastUndo">Undo</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

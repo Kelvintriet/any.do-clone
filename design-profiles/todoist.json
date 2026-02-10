@@ -1,0 +1,266 @@
+{
+  "platform": "Todoist",
+  "version": "Desktop/Web App",
+  "designSystem": {
+    "philosophy": "Clean, professional productivity with Kanban and list flexibility. Uses strong visual hierarchy through color-coded status columns and card-based task representations. Prioritizes power-user workflows while maintaining visual clarity.",
+    "overallStyle": "Modern flat design with Kanban board layout, card-based UI, strong use of red/coral as brand accent, clean sans-serif typography. Sidebar-driven navigation with project hierarchy.",
+    "density": "Medium-high density — compact sidebar with nested projects, moderate card spacing in Kanban columns"
+  },
+  "layout": {
+    "structure": "Two-panel layout (sidebar + main content area with Kanban/list view)",
+    "panels": {
+      "sidebar": {
+        "position": "left",
+        "width": "240-260px approximate",
+        "background": "White with subtle right border",
+        "header": {
+          "elements": ["userName with dropdown chevron"],
+          "style": "User name as text button with dropdown indicator, top of sidebar"
+        },
+        "sections": [
+          {
+            "type": "quickActions",
+            "items": [
+              {
+                "label": "Add task",
+                "style": "Accent-colored (red) text with plus circle icon, prominent"
+              },
+              {
+                "label": "Search",
+                "style": "Muted icon with label"
+              }
+            ]
+          },
+          {
+            "type": "smartViews",
+            "items": ["Inbox", "Today", "Upcoming", "Filters & Labels", "Completed"],
+            "style": "Icon prefix, label, optional count badge",
+            "activeState": "Filled background tint, bold/semibold text",
+            "countBadge": "Red/accent filled circle with white number for Today",
+            "todayCount": "Red filled circle badge — high visibility"
+          },
+          {
+            "type": "favoritesSection",
+            "header": "Favorites",
+            "style": "Pinned projects with hashtag icon prefix"
+          },
+          {
+            "type": "projectsSection",
+            "header": "My Projects",
+            "usageIndicator": "Small uppercase text showing usage count (e.g., USED: 5/5)",
+            "items": "Nested tree structure with hashtag icon prefix, color-coded",
+            "nesting": "Indented child projects with connecting hierarchy",
+            "colorIndicators": "Colored hashtag icons (red, orange, blue, etc.)",
+            "countBadge": "Inline number count right-aligned"
+          }
+        ],
+        "footer": {
+          "elements": ["notificationsIcon", "productivityIcon"],
+          "style": "Bottom-aligned icon row"
+        }
+      },
+      "mainContent": {
+        "position": "right",
+        "background": "White",
+        "header": {
+          "elements": ["breadcrumb path", "viewTitle", "viewToggle", "shareButton", "boardCount", "overflowMenu"],
+          "breadcrumb": "Small muted text with slash separator (e.g., 'My Projects /')",
+          "titleStyle": "24-28px bold",
+          "viewToggle": {
+            "options": ["List view", "Board view"],
+            "style": "Icon toggle buttons in header actions area",
+            "icons": "List lines icon and grid/board icon"
+          }
+        },
+        "kanbanBoard": {
+          "style": "Horizontal scrolling columns",
+          "columns": {
+            "header": {
+              "elements": ["statusEmoji", "columnTitle", "taskCount", "overflowMenu", "addButton"],
+              "emojiPrefix": "Small emoji/icon indicating column status category",
+              "titleStyle": "14-16px semibold",
+              "countStyle": "Inline number, muted color",
+              "overflowMenu": "Three-dot horizontal menu",
+              "addButton": "Plus icon, rightmost in header row"
+            },
+            "width": "280-320px per column",
+            "gap": "12-16px between columns",
+            "background": "Transparent / same as page background",
+            "scrollBehavior": "Horizontal scroll when columns exceed viewport"
+          },
+          "taskCard": {
+            "style": "Bordered card with rounded corners, white background",
+            "layout": "Vertical stack inside card",
+            "elements": [
+              {
+                "type": "checkbox",
+                "style": "Outlined circle, left-aligned at top of card content"
+              },
+              {
+                "type": "title",
+                "style": "14-15px medium/semibold, dark text"
+              },
+              {
+                "type": "description",
+                "style": "13px regular, muted/secondary text, truncated with ellipsis"
+              },
+              {
+                "type": "dueDate",
+                "style": "Small chip/tag at bottom, red text for overdue, calendar icon prefix",
+                "overdueColor": "Red text and icon"
+              }
+            ],
+            "spacing": "12-16px internal padding",
+            "gap": "8-12px vertical between cards in column"
+          },
+          "addTaskButton": {
+            "style": "Full-width text button at bottom of column",
+            "label": "Add task with plus icon prefix",
+            "color": "Muted text, accent on hover"
+          }
+        }
+      }
+    }
+  },
+  "colorPalette": {
+    "background": {
+      "page": "#FFFFFF",
+      "sidebar": "#FFFFFF",
+      "kanbanColumn": "transparent",
+      "taskCard": "#FFFFFF",
+      "header": "#FFFFFF"
+    },
+    "accent": {
+      "primary": "#DC4C3E (Todoist red/coral)",
+      "primaryLight": "#FFEFEE",
+      "orange": "#FF9933",
+      "blue": "#4073FF",
+      "green": "#058527"
+    },
+    "text": {
+      "primary": "#1A1A1A",
+      "secondary": "#666666",
+      "muted": "#999999",
+      "placeholder": "#B3B3B3",
+      "link": "#DC4C3E",
+      "overdue": "#DC4C3E"
+    },
+    "borders": {
+      "cardBorder": "#E0E0E0",
+      "panelDivider": "#ECECEC",
+      "sectionDivider": "#F0F0F0"
+    },
+    "projectColors": {
+      "style": "Todoist project color palette",
+      "colors": ["#DC4C3E", "#FF9933", "#4073FF", "#058527", "#884DFF", "#B8256F", "#808080", "#CCAC93"]
+    },
+    "dueDateColors": {
+      "overdue": "#DC4C3E",
+      "today": "#058527",
+      "upcoming": "#4073FF",
+      "noDate": "#808080"
+    },
+    "countBadge": {
+      "active": "#DC4C3E background, white text",
+      "inactive": "text-only, muted gray"
+    },
+    "checkbox": {
+      "unchecked": "#808080 outlined circle",
+      "priority1": "#DC4C3E",
+      "priority2": "#FF9933",
+      "priority3": "#4073FF",
+      "priority4": "#808080"
+    }
+  },
+  "typography": {
+    "fontFamily": "-apple-system, Segoe UI, Roboto, sans-serif",
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    },
+    "sizes": {
+      "pageTitle": "24-28px bold",
+      "columnTitle": "14-16px semibold",
+      "cardTitle": "14-15px medium",
+      "cardDescription": "13px regular",
+      "sidebarItem": "14px regular",
+      "sidebarHeader": "12px semibold uppercase",
+      "breadcrumb": "12-13px regular muted",
+      "dueDateLabel": "12px regular",
+      "countBadge": "11px semibold",
+      "usageIndicator": "10-11px semibold uppercase tracking"
+    },
+    "lineHeight": "1.35-1.5"
+  },
+  "spacing": {
+    "unit": "4px base grid",
+    "sidebarPadding": "12-16px horizontal",
+    "sidebarItemVertical": "4-6px",
+    "sidebarGroupGap": "16-20px",
+    "nestingIndent": "20-24px per level",
+    "mainContentPadding": "24-32px horizontal, 20px top",
+    "kanbanColumnGap": "12-16px",
+    "cardInternalPadding": "12-16px",
+    "cardVerticalGap": "8-12px",
+    "headerBottomMargin": "16-20px"
+  },
+  "borderRadius": {
+    "taskCard": "8-10px",
+    "checkbox": "50% (circle)",
+    "countBadge": "50% (circle)",
+    "buttons": "4-6px",
+    "dueDateChip": "4px",
+    "projectIcon": "4px (rounded square hashtag)"
+  },
+  "elevation": {
+    "taskCard": "none — uses 1px border instead",
+    "cardHover": "0 2px 8px rgba(0,0,0,0.08)",
+    "cardDragging": "0 8px 24px rgba(0,0,0,0.15)",
+    "sidebar": "none — border-separated",
+    "dropdowns": "0 2px 8px rgba(0,0,0,0.12)"
+  },
+  "iconography": {
+    "style": "Custom rounded line icons, consistent stroke width",
+    "size": "16-20px",
+    "projectIcon": "Colored hashtag symbol (#) as project identifier",
+    "statusEmoji": "Small emoji used as column status indicator in Kanban headers",
+    "actionIcons": "Muted gray, accent on hover",
+    "navigationIcons": "Outlined, matching sidebar text color"
+  },
+  "interactions": {
+    "hoverStates": "Light gray background on sidebar items, subtle shadow on cards",
+    "selectedProject": "Light background tint, semibold text",
+    "cardDragAndDrop": "Card lifts with shadow, drop target column highlights",
+    "transitions": "150ms ease for hovers, 200ms for view transitions",
+    "cardClick": "Expands into detail view or opens task editor",
+    "addTaskHover": "Text becomes accent colored"
+  },
+  "componentPatterns": {
+    "kanbanColumn": {
+      "layout": "Vertical stack — [column header] [card list scrollable] [add task button]",
+      "headerLayout": "horizontal flex — [emoji] [title] [count] [flex-spacer] [overflow] [add]",
+      "cardList": "Vertical stack of task cards, scrollable overflow"
+    },
+    "taskCard": {
+      "layout": "Vertical — [checkbox + title row] [description] [due date chip]",
+      "titleRow": "horizontal flex — [circle checkbox] [title text]"
+    },
+    "sidebarTree": {
+      "layout": "Vertical list with indented children",
+      "parentItem": "horizontal flex — [collapse chevron] [hashtag icon] [label] [count]",
+      "childItem": "Same as parent but indented, smaller chevron area"
+    },
+    "viewToggle": {
+      "layout": "Horizontal button group — [list icon btn] [board icon btn]",
+      "activeState": "Filled/darker background on active view button"
+    }
+  },
+  "kanbanSpecifics": {
+    "columnStatuses": "User-defined status categories with emoji prefix",
+    "cardOrdering": "Manual drag-and-drop reordering within and between columns",
+    "columnActions": "Add task, sort, filter per column via overflow menu",
+    "emptyColumn": "Shows only add task button, same column width maintained"
+  }
+}

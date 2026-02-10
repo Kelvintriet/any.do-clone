@@ -1,0 +1,175 @@
+{
+  "platform": "Google Tasks",
+  "version": "Web",
+  "designSystem": {
+    "philosophy": "Material Design 3 (Material You) — clean, minimal, content-first approach with generous whitespace and soft visual elements",
+    "overallStyle": "Flat design with subtle elevation, rounded corners, and illustrative empty states. Emphasizes simplicity and ease of scanning.",
+    "density": "Low density — spacious layout with large tap/click targets and ample breathing room between elements"
+  },
+  "layout": {
+    "structure": "Three-column layout",
+    "columns": {
+      "sidebar": {
+        "position": "left",
+        "width": "220px approximate",
+        "purpose": "Navigation — lists, filters, and actions",
+        "elements": [
+          {
+            "type": "primaryAction",
+            "label": "Create button",
+            "style": "Rounded pill button with icon prefix, prominent placement at top"
+          },
+          {
+            "type": "navigationItem",
+            "variants": ["allTasks", "starred"],
+            "style": "Full-width row with icon prefix, active state uses filled background with primary color tint"
+          },
+          {
+            "type": "sectionHeader",
+            "label": "Lists",
+            "style": "Uppercase or semibold small label with collapse/expand chevron"
+          },
+          {
+            "type": "listItem",
+            "style": "Checkbox-colored indicator square, label, optional count badge right-aligned"
+          },
+          {
+            "type": "actionLink",
+            "label": "Create new list",
+            "style": "Plus icon prefix, text link style"
+          }
+        ]
+      },
+      "mainContent": {
+        "position": "center",
+        "layout": "Horizontal card-based multi-list view",
+        "cards": {
+          "style": "Vertical card per list, side by side horizontally",
+          "width": "300-350px approximate per card",
+          "header": {
+            "elements": ["listTitle", "overflowMenu"],
+            "titleStyle": "Medium weight, 18-20px, dark text",
+            "menuIcon": "Three-dot vertical overflow"
+          },
+          "addAction": {
+            "style": "Inline text link with rotating refresh/add icon, primary blue color",
+            "position": "Below header"
+          },
+          "emptyState": {
+            "style": "Centered illustration (simple vector/flat art), heading text, descriptive subtext",
+            "illustration": "Abstract geometric shapes with soft colors (pastel yellow, light blue, muted green)",
+            "textAlignment": "center"
+          },
+          "taskItem": {
+            "style": "Row with circular checkbox, task text, optional metadata below",
+            "checkbox": "Outlined circle, no fill when unchecked",
+            "metadata": ["dueDate chip with calendar icon", "recurrence indicator"],
+            "spacing": "12-16px vertical gap between items"
+          },
+          "completedSection": {
+            "style": "Collapsible section with triangle/chevron toggle, count in parentheses",
+            "labelStyle": "Muted/secondary text color"
+          }
+        }
+      }
+    }
+  },
+  "colorPalette": {
+    "background": {
+      "page": "#FFFFFF",
+      "sidebar": "#F8F9FA",
+      "card": "#FFFFFF",
+      "sidebarActiveItem": "#D3E3FD"
+    },
+    "text": {
+      "primary": "#202124",
+      "secondary": "#5F6368",
+      "link": "#1A73E8",
+      "muted": "#80868B"
+    },
+    "accent": {
+      "primary": "#1A73E8",
+      "primaryLight": "#D3E3FD"
+    },
+    "borders": {
+      "cardBorder": "none — uses subtle shadow instead",
+      "divider": "#DADCE0"
+    },
+    "listIndicators": {
+      "style": "Small colored squares next to list names",
+      "colors": ["#1A73E8", "#185ABC"]
+    },
+    "dueDateChip": {
+      "background": "#E8F0FE",
+      "text": "#1A73E8",
+      "icon": "#1A73E8"
+    }
+  },
+  "typography": {
+    "fontFamily": "Google Sans, Roboto, sans-serif",
+    "weights": {
+      "regular": 400,
+      "medium": 500
+    },
+    "sizes": {
+      "pageTitle": "22-24px",
+      "listTitle": "18-20px",
+      "taskText": "14px",
+      "metadataText": "12px",
+      "sidebarItem": "14px",
+      "buttonLabel": "14px medium"
+    },
+    "lineHeight": "1.4-1.5"
+  },
+  "spacing": {
+    "unit": "8px base grid",
+    "sidebarPadding": "8px horizontal, 4px vertical per item",
+    "cardPadding": "16-20px",
+    "cardGap": "16-24px horizontal between cards",
+    "taskItemGap": "8-12px vertical",
+    "sectionGap": "24px"
+  },
+  "borderRadius": {
+    "buttons": "20-24px (full pill)",
+    "cards": "12-16px",
+    "chips": "16px (full pill)",
+    "checkboxes": "50% (circle)",
+    "sidebarActiveItem": "24px (full pill)"
+  },
+  "elevation": {
+    "cards": "0 1px 2px rgba(0,0,0,0.1), subtle drop shadow",
+    "sidebar": "none",
+    "modals": "0 4px 16px rgba(0,0,0,0.15)"
+  },
+  "iconography": {
+    "style": "Google Material Symbols outlined",
+    "size": "20-24px",
+    "weight": "300-400",
+    "color": "Matches adjacent text color or primary accent"
+  },
+  "interactions": {
+    "hoverStates": "Subtle background tint on rows and buttons",
+    "activeStates": "Filled background with primary color tint",
+    "transitions": "Smooth 200ms ease-in-out for background color changes",
+    "checkboxAnimation": "Circle fills with checkmark on completion"
+  },
+  "componentPatterns": {
+    "taskRow": {
+      "layout": "horizontal flex — [checkbox] [content area]",
+      "contentArea": "Vertical stack — [title] [metadata row]",
+      "metadataRow": "Horizontal flex — [date chip] [recurrence icon]"
+    },
+    "emptyStateCard": {
+      "layout": "Vertical center-aligned stack — [illustration] [heading] [description]",
+      "illustrationSize": "120-160px wide"
+    },
+    "navigationList": {
+      "layout": "Vertical stack, full-width items",
+      "activeIndicator": "Full-width rounded pill background fill"
+    }
+  },
+  "responsiveness": {
+    "approach": "Cards stack or scroll horizontally on smaller screens",
+    "sidebar": "Collapsible hamburger menu on mobile"
+  }
+}

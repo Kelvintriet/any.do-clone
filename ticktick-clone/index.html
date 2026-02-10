@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TickTick</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar" id="sidebar">
+
+      <!-- Smart Views -->
+      <nav class="sidebar-section smart-views">
+        <a href="#" class="sidebar-item active" data-view="today">
+          <span class="material-symbols-outlined sidebar-icon">today</span>
+          <span class="sidebar-label">Today</span>
+          <span class="count-badge">3</span>
+        </a>
+        <a href="#" class="sidebar-item" data-view="next7">
+          <span class="material-symbols-outlined sidebar-icon">date_range</span>
+          <span class="sidebar-label">Next 7 Days</span>
+          <span class="count-badge">8</span>
+        </a>
+        <a href="#" class="sidebar-item" data-view="inbox">
+          <span class="material-symbols-outlined sidebar-icon">inbox</span>
+          <span class="sidebar-label">Inbox</span>
+          <span class="count-badge">2</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- Lists -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-header">
+          <span>Lists</span>
+          <button class="section-add-btn" title="Add list">
+            <span class="material-symbols-outlined">add</span>
+          </button>
+        </div>
+        <nav class="sidebar-list-items">
+          <a href="#" class="sidebar-item" data-list="personal">
+            <span class="list-color-dot" style="background: #4772FA;"></span>
+            <span class="sidebar-label">Personal</span>
+            <span class="count-badge">3</span>
+          </a>
+          <a href="#" class="sidebar-item" data-list="work">
+            <span class="list-color-dot" style="background: #F5A623;"></span>
+            <span class="sidebar-label">Work</span>
+            <span class="count-badge">5</span>
+            <span class="unseen-dot"></span>
+          </a>
+          <a href="#" class="sidebar-item" data-list="shopping">
+            <span class="list-color-dot" style="background: #4CAF50;"></span>
+            <span class="sidebar-label">Shopping</span>
+            <span class="count-badge">2</span>
+          </a>
+          <a href="#" class="sidebar-item" data-list="health">
+            <span class="list-color-dot" style="background: #E91E63;"></span>
+            <span class="sidebar-label">Health & Fitness</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- Filters -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-header">
+          <span>Filters</span>
+        </div>
+        <p class="sidebar-helper-text">Create filters to sort and view your tasks</p>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- Tags -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-header">
+          <span>Tags</span>
+          <button class="section-add-btn" title="Add tag">
+            <span class="material-symbols-outlined">add</span>
+          </button>
+        </div>
+        <p class="sidebar-helper-text">Use #tags to categorize your tasks</p>
+      </div>
+
+      <!-- Spacer pushes system views to bottom -->
+      <div class="sidebar-spacer"></div>
+
+      <!-- System Views -->
+      <div class="sidebar-section system-views">
+        <div class="sidebar-divider"></div>
+        <a href="#" class="sidebar-item" data-view="completed">
+          <span class="material-symbols-outlined sidebar-icon">check_circle</span>
+          <span class="sidebar-label">Completed</span>
+        </a>
+        <a href="#" class="sidebar-item" data-view="trash">
+          <span class="material-symbols-outlined sidebar-icon">delete</span>
+          <span class="sidebar-label">Trash</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ===== Task List Panel ===== -->
+    <section class="task-list-panel" id="taskListPanel">
+      <!-- Panel Header -->
+      <div class="task-list-header">
+        <div class="header-left">
+          <span class="material-symbols-outlined header-icon">today</span>
+          <h1 class="list-title">Today</h1>
+        </div>
+        <div class="header-actions">
+          <button class="header-action-btn" title="Sort">
+            <span class="material-symbols-outlined">swap_vert</span>
+          </button>
+          <button class="header-action-btn" title="Filter">
+            <span class="material-symbols-outlined">filter_list</span>
+          </button>
+          <button class="header-action-btn" title="More options">
+            <span class="material-symbols-outlined">more_horiz</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Add Task Input -->
+      <div class="add-task-input">
+        <span class="material-symbols-outlined add-icon">add</span>
+        <input type="text" class="add-task-field" id="addTaskField" placeholder="Add a task...">
+        <div class="add-task-actions">
+          <button class="add-task-action-btn" title="Template">
+            <span class="material-symbols-outlined">description</span>
+          </button>
+          <button class="add-task-action-btn" title="Options">
+            <span class="material-symbols-outlined">expand_more</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Task Items -->
+      <div class="task-items" id="taskItems">
+        <div class="task-row" data-task="1">
+          <button class="task-checkbox" aria-label="Complete task">
+            <span class="material-symbols-outlined check-icon">check</span>
+          </button>
+          <span class="task-title">Prepare Q1 presentation slides</span>
+        </div>
+
+        <div class="task-row" data-task="2">
+          <button class="task-checkbox" aria-label="Complete task">
+            <span class="material-symbols-outlined check-icon">check</span>
+          </button>
+          <span class="task-title">Review design mockups with team</span>
+        </div>
+
+        <div class="task-row selected" data-task="3">
+          <button class="task-checkbox" aria-label="Complete task">
+            <span class="material-symbols-outlined check-icon">check</span>
+          </button>
+          <span class="task-title">Schedule dentist appointment</span>
+        </div>
+
+        <div class="task-row" data-task="4">
+          <button class="task-checkbox" aria-label="Complete task">
+            <span class="material-symbols-outlined check-icon">check</span>
+          </button>
+          <span class="task-title">Buy groceries for the week</span>
+        </div>
+
+        <div class="task-row" data-task="5">
+          <button class="task-checkbox" aria-label="Complete task">
+            <span class="material-symbols-outlined check-icon">check</span>
+          </button>
+          <span class="task-title">Send weekly status report</span>
+        </div>
+
+        <div class="task-row" data-task="6">
+          <button class="task-checkbox" aria-label="Complete task">
+            <span class="material-symbols-outlined check-icon">check</span>
+          </button>
+          <span class="task-title">Update project documentation</span>
+        </div>
+
+        <div class="task-row" data-task="7">
+          <button class="task-checkbox" aria-label="Complete task">
+            <span class="material-symbols-outlined check-icon">check</span>
+          </button>
+          <span class="task-title">Call insurance company</span>
+        </div>
+
+        <div class="task-row" data-task="8">
+          <button class="task-checkbox" aria-label="Complete task">
+            <span class="material-symbols-outlined check-icon">check</span>
+          </button>
+          <span class="task-title">Plan weekend hiking trip</span>
+        </div>
+      </div>
+
+      <!-- Section Divider -->
+      <div class="section-divider"></div>
+
+      <!-- Completed Section -->
+      <div class="completed-section">
+        <button class="completed-toggle" id="completedToggle">
+          <span class="material-symbols-outlined toggle-chevron">expand_more</span>
+          <span class="completed-label">Completed</span>
+          <span class="completed-count">3</span>
+        </button>
+        <div class="completed-items" id="completedItems">
+          <div class="task-row completed" data-task="c1">
+            <button class="task-checkbox checked" aria-label="Uncomplete task">
+              <span class="material-symbols-outlined check-icon">check</span>
+            </button>
+            <span class="task-title">Submit expense report</span>
+          </div>
+          <div class="task-row completed" data-task="c2">
+            <button class="task-checkbox checked" aria-label="Uncomplete task">
+              <span class="material-symbols-outlined check-icon">check</span>
+            </button>
+            <span class="task-title">Pick up dry cleaning</span>
+          </div>
+          <div class="task-row completed" data-task="c3">
+            <button class="task-checkbox checked" aria-label="Uncomplete task">
+              <span class="material-symbols-outlined check-icon">check</span>
+            </button>
+            <span class="task-title">Complete training module</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Detail Panel ===== -->
+    <section class="detail-panel" id="detailPanel">
+      <!-- Detail Top Bar -->
+      <div class="detail-top-bar">
+        <button class="detail-checkbox" id="detailCheckbox" aria-label="Complete task">
+          <span class="material-symbols-outlined check-icon">check</span>
+        </button>
+        <div class="detail-top-actions">
+          <button class="detail-action-btn" title="Due date">
+            <span class="material-symbols-outlined">event</span>
+            <span class="action-label">Feb 12</span>
+          </button>
+          <button class="detail-action-btn flag-btn" title="Flag">
+            <span class="material-symbols-outlined">flag</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Detail Title -->
+      <div class="detail-title-section">
+        <h2 class="detail-title" contenteditable="true" id="detailTitle">Schedule dentist appointment</h2>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="detail-inline-actions">
+        <button class="inline-action-btn priority-btn" title="Priority">
+          <span class="material-symbols-outlined">flag</span>
+        </button>
+        <button class="inline-action-btn tag-btn" title="Add tag">
+          <span class="material-symbols-outlined">add</span>
+          <span class="tag-label">Add Tag</span>
+        </button>
+      </div>
+
+      <!-- Detail Content Area (expandable) -->
+      <div class="detail-content-area">
+        <div class="detail-description" contenteditable="true" data-placeholder="Add description..."></div>
+      </div>
+
+      <!-- Spacer -->
+      <div class="detail-spacer"></div>
+
+      <!-- Detail Meta / Bottom -->
+      <div class="detail-bottom">
+        <div class="detail-meta-tag">
+          <span class="material-symbols-outlined meta-icon">list</span>
+          <span class="meta-label">Personal</span>
+        </div>
+        <div class="detail-overflow-actions">
+          <button class="detail-overflow-btn" title="Reminder">
+            <span class="material-symbols-outlined">notifications</span>
+          </button>
+          <button class="detail-overflow-btn" title="Comment">
+            <span class="material-symbols-outlined">chat_bubble_outline</span>
+          </button>
+          <button class="detail-overflow-btn" title="More">
+            <span class="material-symbols-outlined">more_horiz</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

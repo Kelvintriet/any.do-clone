@@ -1,0 +1,213 @@
+{
+  "platform": "TickTick",
+  "version": "Desktop App",
+  "designSystem": {
+    "philosophy": "Minimalist productivity with clean lines and a calm, focused workspace. Balances feature richness with visual simplicity through restrained use of color and generous whitespace.",
+    "overallStyle": "Clean flat design with subtle borders, monochromatic palette with selective accent color usage. Three-pane layout optimized for task management workflows.",
+    "density": "Medium density — compact sidebar navigation, moderate spacing in task list, detailed right panel"
+  },
+  "layout": {
+    "structure": "Three-panel layout (navigation sidebar, task list, task detail)",
+    "panels": {
+      "sidebar": {
+        "position": "left",
+        "width": "200-220px approximate",
+        "background": "White with subtle right border",
+        "sections": [
+          {
+            "type": "smartViews",
+            "items": ["Today", "Next 7 Days", "Inbox"],
+            "style": "Icon prefix, label, optional count badge",
+            "activeState": "Primary accent background tint, bold text",
+            "countBadge": "Inline number or circled count in accent color"
+          },
+          {
+            "type": "listsSection",
+            "header": "Lists",
+            "items": "User-created lists with colored dot/icon prefix",
+            "colorIndicator": "Small colored dot or icon left of label",
+            "activeIndicator": "Yellow/orange dot for unseen changes"
+          },
+          {
+            "type": "filtersSection",
+            "header": "Filters",
+            "description": "Muted helper text explaining feature"
+          },
+          {
+            "type": "tagsSection",
+            "header": "Tags",
+            "description": "Muted helper text, hashtag categorization"
+          },
+          {
+            "type": "systemViews",
+            "items": ["Completed", "Trash"],
+            "style": "Icon prefix, distinct from regular lists, lower in sidebar"
+          }
+        ]
+      },
+      "taskList": {
+        "position": "center",
+        "width": "300-400px approximate",
+        "header": {
+          "elements": ["listTitle with icon", "sortButton", "filterButton", "overflowMenu"],
+          "titleStyle": "16-18px medium/semibold with list icon prefix"
+        },
+        "addTaskInput": {
+          "style": "Inline text field at top with plus icon prefix and placeholder text",
+          "rightActions": "Template/snippet icon, dropdown chevron"
+        },
+        "taskItem": {
+          "style": "Full-width row with checkbox, title text",
+          "checkbox": "Rounded square outline (not circle)",
+          "layout": "Single line for simple tasks, no extra metadata shown in list",
+          "spacing": "8-12px vertical between items"
+        },
+        "completedSection": {
+          "style": "Collapsible group with chevron, count badge",
+          "completedItem": "Greyed out text, filled checkbox with checkmark",
+          "background": "Subtle gray tint on completed rows"
+        },
+        "sectionDividers": "Thin horizontal line between sections"
+      },
+      "detailPanel": {
+        "position": "right",
+        "width": "Remaining space (350-450px)",
+        "header": {
+          "elements": ["checkbox", "dueDate button", "flagButton"],
+          "topBar": "Action buttons aligned right"
+        },
+        "sections": [
+          {
+            "type": "title",
+            "style": "Large bold text, 20-24px, editable field"
+          },
+          {
+            "type": "metadata",
+            "style": "Horizontal pill/tag row below title",
+            "location": "Bottom aligned — shows list name with icon"
+          },
+          {
+            "type": "actionButtons",
+            "items": ["priorityTriangle", "addTag plus"],
+            "style": "Small icon buttons inline"
+          },
+          {
+            "type": "overflowMenu",
+            "position": "Bottom-right of detail panel",
+            "icons": ["alert/reminder", "comment/note", "more options"]
+          }
+        ]
+      }
+    }
+  },
+  "colorPalette": {
+    "background": {
+      "page": "#FFFFFF",
+      "sidebar": "#FFFFFF",
+      "taskList": "#FFFFFF",
+      "detailPanel": "#FFFFFF",
+      "completedRow": "#F8F8F8"
+    },
+    "accent": {
+      "primary": "#4772FA (blue)",
+      "primaryLight": "#EBF0FF",
+      "highlight": "#F5A623 (amber/orange for notifications)",
+      "green": "#4CAF50 (completed checkmarks)"
+    },
+    "text": {
+      "primary": "#1A1A1A",
+      "secondary": "#666666",
+      "muted": "#999999",
+      "placeholder": "#CCCCCC",
+      "completed": "#BBBBBB (strikethrough style, greyed)"
+    },
+    "borders": {
+      "panelDivider": "#E8E8E8",
+      "inputBorder": "#E0E0E0",
+      "sectionDivider": "#F0F0F0"
+    },
+    "checkbox": {
+      "unchecked": "#CCCCCC outline",
+      "checked": "#4CAF50 filled with white checkmark"
+    },
+    "tags": {
+      "background": "#FFF3E0",
+      "text": "#F57C00"
+    }
+  },
+  "typography": {
+    "fontFamily": "SF Pro Text, -apple-system, Helvetica Neue, sans-serif",
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    },
+    "sizes": {
+      "detailTitle": "20-24px bold",
+      "listHeader": "16-18px semibold",
+      "taskItemText": "14-15px regular",
+      "sidebarItem": "13-14px regular",
+      "sidebarHeader": "12px medium uppercase or semibold",
+      "helperText": "12px regular muted",
+      "countBadge": "11-12px medium",
+      "metadataLabel": "12-13px regular"
+    },
+    "lineHeight": "1.4-1.5"
+  },
+  "spacing": {
+    "unit": "4px base grid",
+    "sidebarPadding": "12-16px horizontal",
+    "sidebarItemVertical": "6-8px",
+    "taskListPadding": "16px horizontal",
+    "taskItemVertical": "8-10px",
+    "detailPadding": "20-24px",
+    "sectionHeaderMargin": "16-20px top",
+    "panelGap": "1px (border divider)"
+  },
+  "borderRadius": {
+    "checkbox": "4px (rounded square)",
+    "inputField": "6-8px",
+    "badges": "10-12px (pill)",
+    "tags": "4-6px",
+    "buttons": "6-8px"
+  },
+  "elevation": {
+    "panels": "none — separated by 1px borders",
+    "dropdowns": "0 2px 8px rgba(0,0,0,0.12)",
+    "modals": "0 4px 16px rgba(0,0,0,0.15)"
+  },
+  "iconography": {
+    "style": "Simple line icons, consistent 1.5-2px stroke weight",
+    "size": "16-20px",
+    "sidebarIcons": "Outlined style, matching text color",
+    "actionIcons": "Muted gray, darkens on hover",
+    "checkboxIcon": "Rounded square, checkmark appears on completion"
+  },
+  "interactions": {
+    "hoverStates": "Light gray background tint on task rows",
+    "selectedTask": "Light blue/primary tint background on selected row",
+    "activeNavItem": "Primary accent background tint with bold text",
+    "transitions": "Fast 150ms for hover states, 200ms for panel transitions",
+    "inputFocus": "Blue border highlight on focused inputs"
+  },
+  "componentPatterns": {
+    "taskRow": {
+      "layout": "horizontal flex — [checkbox] [title text]",
+      "activeState": "Light background tint, detail panel opens on right",
+      "completedVariant": "Green filled checkbox, grayed text"
+    },
+    "sidebarNavItem": {
+      "layout": "horizontal flex — [icon 20px] [label] [count badge right-aligned]",
+      "activeState": "Accent tinted background"
+    },
+    "detailPanel": {
+      "layout": "Vertical stack — [action bar] [title] [metadata] [sections list]",
+      "sections": "Labeled groups with bottom border dividers"
+    },
+    "addTaskInput": {
+      "layout": "horizontal flex — [plus icon] [text input] [action icons]",
+      "style": "Bordered input field with rounded corners"
+    }
+  }
+}
